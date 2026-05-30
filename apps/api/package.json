@@ -1,0 +1,28 @@
+{
+  "name": "@knowledge-agent/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --watch --env-file=.env src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node --env-file=.env dist/index.js",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write src"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.66",
+    "@anthropic-ai/sdk": "^0.27.0",
+    "@hono/node-server": "^1.13.0",
+    "@knowledge-agent/shared": "workspace:*",
+    "ai": "^6.0.193",
+    "hono": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsx": "^4.22.3",
+    "typescript": "^5.5.0"
+  }
+}
