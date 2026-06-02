@@ -1,16 +1,19 @@
-export type DocumentSource = 'pdf' | 'url' | 'markdown' | 'plaintext';
+export type DocumentSource =
+  | { type: 'pdf'; filePath: string; pageCount?: number }
+  | { type: 'url'; sourceUrl: string }
+  | { type: 'markdown'; filePath: string }
+  | { type: 'plaintext'; filePath: string };
 
 export interface DocumentMetadata {
-  sourceUrl: string;
-  filePath: string;
-  pageCount: string;
-  author: string;
+  pageCount?: number;
+  author?: string;
   tags: string[];
 }
 
 export interface Document {
   id: string;
   title: string;
+  rawContent?: string;
   content: string;
   source: DocumentSource;
   metadata: DocumentMetadata;
@@ -62,3 +65,25 @@ export interface ApiError {
 }
 
 export type ApiResult<T> = ApiResponse<T> | ApiError;
+
+export interface QdrantPayload {
+  documentId: string;
+  chunkId: string;
+  content: string;
+  documentTitle: string;
+  documentSource: DocumentSource;
+  chunkIndex: number;
+  startChar: number;
+  endChar: number;
+}
+
+export interface QdrantPoint {
+  id: string;
+  vector: number[];
+  payload: QdrantPayload;
+}
+
+export interface RetrievedChunk {
+  payload: QdrantPayload;
+  score: number;
+}

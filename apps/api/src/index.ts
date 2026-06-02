@@ -1,8 +1,9 @@
 import { serve } from '@hono/node-server';
 import { Hono } from 'hono';
+
 import { env } from './config/env.js';
-import { healthRoute } from './routes/health.js';
 import { chatRoute } from './routes/chat.js';
+import { healthRoute } from './routes/health.js';
 
 const app = new Hono();
 

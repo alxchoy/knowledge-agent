@@ -1,4 +1,4 @@
-const config = {
+export default {
   extends: ['@commitlint/config-conventional'],
   rules: {
     'scope-empty': [2, 'never'],
@@ -8,5 +8,3 @@ const config = {
     'body-max-line-length': [2, 'always', 100],
   },
 };
-
-export default config;
