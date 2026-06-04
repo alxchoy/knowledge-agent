@@ -10,7 +10,8 @@
     "start": "node --env-file=.env dist/index.js",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "format": "prettier --write src"
+    "format": "prettier --write src",
+    "test:ingestion": "tsx src/scripts/test-ingestion.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.66",
@@ -20,6 +21,7 @@
     "@mozilla/readability": "^0.6.0",
     "ai": "^6.0.193",
     "hono": "^4.5.0",
+    "js-tiktoken": "^1.0.21",
     "jsdom": "^29.1.1",
     "pdf-parse": "^2.4.5"
   },

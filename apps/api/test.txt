@@ -1,0 +1,7 @@
+# My Test Document
+
+This is the first paragraph of the document. It contains some information about artificial intelligence and machine learning.
+
+This is the second paragraph. It discusses vector databases and how they store embeddings for semantic search.
+
+This is the third paragraph. It explains the chunking process and why overlap between chunks is important for preserving context at boundaries.
