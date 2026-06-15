@@ -7,7 +7,9 @@ const requireEnv = (key: string): string => {
 };
 
 export const env = {
-  anthropicApiKey: requireEnv('ANTHROPIC_API_KEY'),
+  // anthropicApiKey: requireEnv('ANTHROPIC_API_KEY'),
+  openAiKey: requireEnv('OPENAI_API_KEY'),
   port: Number(process.env['PORT'] ?? 3001),
   nodeEnv: process.env.NODE_ENV ?? 'development',
+  qdrantUrl: requireEnv('QDRANT_URL'),
 };

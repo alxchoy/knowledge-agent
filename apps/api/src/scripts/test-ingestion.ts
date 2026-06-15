@@ -1,5 +1,7 @@
 import { chunkDocument } from '../lib/ingestion/chunker.js';
+import { embedChunks } from '../lib/ingestion/embedder.js';
 import { loadDocument } from '../lib/ingestion/index.js';
+import { createCollection, storeEmbeddedChunks } from '../lib/ingestion/vector-store.js';
 
 const filePath = process.argv[2];
 
@@ -33,6 +35,15 @@ async function main(): Promise<void> {
     console.log(chunk.content.slice(0, 200) + (chunk.content.length > 200 ? '...' : ''));
     console.log();
   });
+
+  const embedded = await embedChunks(chunks);
+  console.log(`\n🔢 Embeddings generated:`);
+  console.log(`   Chunks embedded: ${String(embedded.length)}`);
+  console.log(`   Vector dimensions: ${String(embedded[0]?.vector.length)}`);
+
+  await createCollection('chunks');
+  await storeEmbeddedChunks('chunks', embedded);
+  console.log(`\n✅ Stored ${String(embedded.length)} chunks in Qdrant`);
 }
 
 main().catch((error: unknown) => {

@@ -13,7 +13,6 @@ const SEPARATORS = ['\n\n', '\n', '. ', ' '];
 export function chunkDocument(document: Document, options: ChunkerOptions): DocumentChunk[] {
   const { chunkSize, chunkOverlap = 50 } = options;
   const segments = splitRecursively(document.content, SEPARATORS, chunkSize);
-  console.log('SEGMENTS:: ', segments);
   const chunks = mergeSegmentsIntoChunks(segments, chunkSize, chunkOverlap);
 
   return chunks.map((content, index) => ({

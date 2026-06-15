@@ -11,7 +11,7 @@
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
     "format": "prettier --write src",
-    "test:ingestion": "tsx src/scripts/test-ingestion.ts"
+    "test:ingestion": "tsx --env-file=.env src/scripts/test-ingestion.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.66",
@@ -19,6 +19,7 @@
     "@hono/node-server": "^1.13.0",
     "@knowledge-agent/shared": "workspace:*",
     "@mozilla/readability": "^0.6.0",
+    "@qdrant/js-client-rest": "^1.18.0",
     "ai": "^6.0.193",
     "hono": "^4.5.0",
     "js-tiktoken": "^1.0.21",

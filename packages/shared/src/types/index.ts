@@ -75,6 +75,7 @@ export interface QdrantPayload {
   chunkIndex: number;
   startChar: number;
   endChar: number;
+  tokenCount: number;
 }
 
 export interface QdrantPoint {
